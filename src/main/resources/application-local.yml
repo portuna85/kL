@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: "${KRAFT_DB_LOCAL_URL:jdbc:mariadb://localhost:3306/kraft_core?connectionCollation=utf8mb4_unicode_ci&connectionTimeZone=Asia/Seoul&forceConnectionTimeZoneToSession=true&allowMultiQueries=true}"
+    username: "${KRAFT_DB_USERNAME:kraft}"
+    password: "${KRAFT_DB_PASSWORD:}"
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        show_sql: false
+
+logging:
+  file:
+    path: "${KRAFT_LOG_PATH:logs}"
+  level:
+    root: info
+    org.hibernate.SQL: info
+    org.hibernate.orm.jdbc.bind: info
+    com.kraft: debug

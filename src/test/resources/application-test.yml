@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: 'jdbc:h2:mem:kraft_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;INIT=CREATE SCHEMA IF NOT EXISTS kraft_core\;CREATE SCHEMA IF NOT EXISTS kraft_lotto\;CREATE SCHEMA IF NOT EXISTS kraft_news'
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+kraft:
+  security:
+    jwt:
+      secret: "test_jwt_secret_for_unit_tests_only_at_least_32_bytes"
+      ttl: 3600
+  crypto:
+    aes-key: "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+  cors:
+    origins: "http://localhost:3000"
+
+  lotto:
+    winning:
+      fetch:
+        base-url: "http://localhost"
+        cron: "0 0 22 * * SAT"
+        zone: "Asia/Seoul"
+      result:
+        batch:
+          chunk-size: 100
+    qr:
+      fallback:
+        connect-timeout-ms: 1000
+        read-timeout-ms: 1000
+        retry:
+          max-attempts: 1
+          delay-ms: 100
+
+logging:
+  file:
+    path: build/test-logs
+  level:
+    root: info
+    com.kraft: debug
+

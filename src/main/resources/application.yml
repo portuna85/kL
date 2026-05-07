@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: kraft
+  config:
+    import: "optional:file:.env[.properties]"
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # 3개 스키마 관리: kraft_core / kraft_lotto / kraft_news
+    schemas: kraft_core, kraft_lotto, kraft_news
+    default-schema: kraft_core
+    baseline-on-migrate: true
+    sql-migration-prefix: V
+    sql-migration-separator: "__"
+
+kraft:
+  security:
+    jwt:
+      secret: "${KRAFT_JWT_SECRET}"
+      ttl: "${KRAFT_JWT_TTL:7200}"
+  crypto:
+    aes-key: "${KRAFT_AES_KEY:}"
+  cors:
+    origins: "${KRAFT_CORS_ORIGINS:http://localhost:3000,http://localhost:5173}"
+
+  lotto:
+    winning:
+      fetch:
+        base-url: "${KRAFT_WINNING_FETCH_BASE_URL:https://www.dhlottery.co.kr/common.do}"
+        cron: "${KRAFT_WINNING_FETCH_CRON:0 0 22 * * SAT}"
+        zone: "${KRAFT_WINNING_FETCH_ZONE:Asia/Seoul}"
+      result:
+        batch:
+          chunk-size: "${KRAFT_WINNING_RESULT_BATCH_CHUNK_SIZE:500}"
+    qr:
+      fallback:
+        connect-timeout-ms: "${KRAFT_QR_FALLBACK_CONNECT_TIMEOUT_MS:2000}"
+        read-timeout-ms: "${KRAFT_QR_FALLBACK_READ_TIMEOUT_MS:3000}"
+        retry:
+          max-attempts: "${KRAFT_QR_FALLBACK_RETRY_MAX_ATTEMPTS:3}"
+          delay-ms: "${KRAFT_QR_FALLBACK_RETRY_DELAY_MS:300}"
+
+logging:
+  level:
+    org.hibernate.SQL: info
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+info:
+  app:
+    name: kraft
+    version: "@project.version@"
